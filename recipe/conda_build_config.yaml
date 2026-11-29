@@ -9,7 +9,8 @@ cuda_compiler_version:  # [linux or win]
   - None              # [linux]
   - '12.9'            # [linux]
   - None              # [win]
-  - '12.9'            # [win]
+  # conda-forge's PyTorch 2.15 for Windows ships only CUDA 13.4 builds.
+  - '13.4'            # [win]
 
 c_compiler_version:  # [linux]
   - '13'              # [linux]

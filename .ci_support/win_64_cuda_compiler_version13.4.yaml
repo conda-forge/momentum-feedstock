@@ -9,7 +9,7 @@ channel_sources:
 channel_targets:
 - conda-forge main
 cuda_compiler_version:
-- '12.9'
+- '13.4'
 cxx_compiler:
 - vs
 cxx_compiler_version:
@@ -30,7 +30,7 @@ python:
 - 3.13.* *_cp313
 - 3.14.* *_cp314
 pytorch:
-- '2.14'
+- '2.15'
 re2:
 - 2025.11.05
 spdlog:
