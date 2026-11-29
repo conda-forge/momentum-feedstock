@@ -100,6 +100,7 @@ cd build_py
 rem Configure with CMake - explicitly set Release mode and all necessary options
 cmake .. -G Ninja ^
     -DCMAKE_BUILD_TYPE=Release ^
+    -DBUILD_SHARED_LIBS=OFF ^
     -DCMAKE_INSTALL_PREFIX="%LIBRARY_PREFIX%" ^
     -DCMAKE_PREFIX_PATH="%LIBRARY_PREFIX%;%PREFIX%" ^
     -DPython_EXECUTABLE="%PYTHON%" ^

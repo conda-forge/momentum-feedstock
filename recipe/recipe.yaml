@@ -3,7 +3,7 @@ schema_version: 1
 context:
   name: momentum
   version: "0.1.115"
-  build_number: 3
+  build_number: 4
 
 recipe:
   name: ${{ name|lower }}-split
@@ -337,15 +337,10 @@ outputs:
               - "**/site-packages/pymomentum/**"
               - "**/site-packages/pymomentum_*.dist-info/**"
             else: "**"
-      # Internal DLLs bundled together that reference each other
       dynamic_linking:
         missing_dso_allowlist:
-          - if: win
-            then:
-              - "*/momentum_*.dll"
-              - "*/axel.dll"
-              - if: cuda_compiler_version != "None"
-                then: "*/nvcuda.dll"
+          - if: win and cuda_compiler_version != "None"
+            then: "*/nvcuda.dll"
     requirements:
       build:
         - ${{ compiler("cxx") }}
@@ -462,7 +457,7 @@ outputs:
         - if: win and cuda_compiler_version == "None"
           then: libtorch * cpu*
         - if: win and cuda_compiler_version != "None"
-          then: libtorch
+          then: libtorch * cuda*
         - pytorch
         - numpy
         - python ${{ python }}
@@ -487,21 +482,17 @@ outputs:
             - pip
         script:
           - python -c "import pymomentum.axel"
-          - if: not (win and cuda_compiler_version != "None")
-            then:
-              - python -c "import pymomentum.backend"
-              - python -c "import pymomentum.geometry"
-              - python -c "import pymomentum.diff_geometry"
-              - python -c "import pymomentum.marker_tracking"
+          - python -c "import pymomentum.backend"
+          - python -c "import pymomentum.geometry"
+          - python -c "import pymomentum.diff_geometry"
+          - python -c "import pymomentum.marker_tracking"
           - python -c "import pymomentum.quaternion"
           - if: cuda_compiler_version == "None"
             then: python -c "import pymomentum.renderer"
           - python -c "import pymomentum.skel_state"
-          - if: not (win and cuda_compiler_version != "None")
-            then:
-              - python -c "import pymomentum.solver"
-              - python -c "import pymomentum.solver2"
-              - python -c "import pymomentum.torch.character"
+          - python -c "import pymomentum.solver"
+          - python -c "import pymomentum.solver2"
+          - python -c "import pymomentum.torch.character"
           - python -c "import pymomentum.trs"
           - if: cuda_compiler_version != "None"
             then: python -c "from importlib.metadata import version; assert version('pymomentum-gpu') == '${{ version }}'"
