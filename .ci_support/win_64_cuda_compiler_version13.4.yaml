@@ -9,7 +9,7 @@ channel_sources:
 channel_targets:
 - conda-forge main
 cuda_compiler_version:
-- '12.9'
+- '13.4'
 cxx_compiler:
 - vs
 cxx_compiler_version:
