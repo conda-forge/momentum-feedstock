@@ -141,7 +141,8 @@ outputs:
               then: cross-python_${{ target_platform }}
             - ninja
             - pip
-            - pybind11-abi ==11
+            # conda-forge's PyTorch 2.15 builds use pybind11 ABI 12.
+            - pybind11-abi ==12
             - python
             - pytorch * cpu*
             - scikit-build-core >=0.11
@@ -223,7 +224,7 @@ outputs:
           then: cross-python_${{ target_platform }}
         - ninja
         - pip
-        - pybind11-abi ==11
+        - pybind11-abi ==12
         - python
         - scikit-build-core >=0.11
       host:
@@ -362,7 +363,7 @@ outputs:
           then: cross-python_${{ target_platform }}
         - ninja
         - pip
-        - pybind11-abi ==11
+        - pybind11-abi ==12
         - python
         - if: cuda_compiler_version == "None"
           then: pytorch * cpu*
