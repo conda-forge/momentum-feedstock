@@ -1,0 +1,30 @@
+diff --git a/momentum/gui/rerun/logger.cpp b/momentum/gui/rerun/logger.cpp
+index bcdf6e0..90ce8da 100644
+--- a/momentum/gui/rerun/logger.cpp
++++ b/momentum/gui/rerun/logger.cpp
+@@ -27,6 +27,13 @@
+ 
+ namespace momentum {
+ 
++// rerun 0.37 renamed rerun::datatypes to rerun::encodings; 0.45 removed the old name.
++#if defined(RERUN_VERSION_GE) && RERUN_VERSION_GE(0, 37, 0)
++namespace rerun_encodings = rerun::encodings;
++#else
++namespace rerun_encodings = rerun::datatypes;
++#endif
++
+ namespace {
+ 
+ template <typename Derived>
+@@ -149,9 +156,9 @@ void logJoints(
+         streamName + "/" + names[iJoint],
+         rerun::Transform3D()
+             .with_mat3x3(
+-                rerun::datatypes::Mat3x3(jointStates[iJoint].transform.toRotationMatrix().data()))
++                rerun_encodings::Mat3x3(jointStates[iJoint].transform.toRotationMatrix().data()))
+             .with_translation(
+-                rerun::datatypes::Vec3D(jointStates[iJoint].transform.translation.data()))
++                rerun_encodings::Vec3D(jointStates[iJoint].transform.translation.data()))
+ #if !defined(RERUN_VERSION_GE) || !RERUN_VERSION_GE(0, 24, 0)
+             .with_axis_length(rerun::components::AxisLength(10))
+ #endif
