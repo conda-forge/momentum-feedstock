@@ -12,10 +12,6 @@ recipe:
 source:
   - url: https://github.com/facebookresearch/momentum/archive/v${{ version }}.tar.gz
     sha256: 9b761141583a58682b60f823e449fd086474b64c512a6d6aff9b62c654d49d19
-    patches:
-      # rerun 0.45 removed the rerun::datatypes alias (renamed to rerun::encodings
-      # in 0.37). Remove once a momentum release uses rerun::encodings.
-      - 0001-use-rerun-encodings.patch
 
 build:
   number: ${{ build_number }}
