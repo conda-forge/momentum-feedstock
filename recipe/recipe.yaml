@@ -2,8 +2,8 @@ schema_version: 1
 
 context:
   name: momentum
-  version: "0.1.115"
-  build_number: 6
+  version: "0.1.116"
+  build_number: 0
 
 recipe:
   name: ${{ name|lower }}-split
@@ -11,11 +11,24 @@ recipe:
 
 source:
   - url: https://github.com/facebookresearch/momentum/archive/v${{ version }}.tar.gz
-    sha256: 77aa49967c9fb793dc2b9be0a749fa2584d721e0d06e11712e97d50c3f7c65a6
+    sha256: 9b761141583a58682b60f823e449fd086474b64c512a6d6aff9b62c654d49d19
     patches:
-      # rerun 0.45 removed the rerun::datatypes alias (renamed to rerun::encodings
-      # in 0.37). Remove once a momentum release uses rerun::encodings.
-      - 0001-use-rerun-encodings.patch
+      # The installed tools link convert_model_helpers, a NO_INSTALL library:
+      # build it static. Upstream: https://github.com/facebookresearch/momentum/pull/1879;
+      # remove once a release has it.
+      - 0001-build-convert_model_helpers-static.patch
+      # momentum-cpp needs only the Python interpreter, not libpython (python
+      # 3.15 on conda-forge no longer depends on libpython, so macOS failed).
+      # Upstream: https://github.com/facebookresearch/momentum/pull/1880; remove
+      # once a release has it.
+      - 0002-find-python-development-only-when-needed.patch
+  # ufbx is not on conda-forge yet: build it from this source (passed as
+  # FETCHCONTENT_SOURCE_DIR_UFBX) instead of a build-time download. Switch to
+  # the libufbx package (host dependency) and drop this source once
+  # https://github.com/conda-forge/staged-recipes/pull/35942 merges.
+  - url: https://github.com/ufbx/ufbx/archive/refs/tags/v0.23.2.tar.gz
+    sha256: c0547ea78186df65f4ddbdfc174dc83c5b0d15fd792511276e2bca9ea1ca40e5
+    target_directory: ufbx
 
 build:
   number: ${{ build_number }}
@@ -53,7 +66,6 @@ outputs:
         - mdspan >=0.6.1.dev20260223
         - ms-gsl
         - nlohmann_json
-        - openfbx
         - if: linux
           then:
             - openusd
@@ -82,7 +94,6 @@ outputs:
         - libdeflate
         - ms-gsl
         - nlohmann_json
-        - openfbx
         - if: linux
           then: python
         - re2
@@ -95,7 +106,6 @@ outputs:
           - ceres-solver
           - drjit-cpp
           - gflags
-          - openfbx
           - re2
           - tbb-devel  # Allow solver to pick tbb version compatible with libtorch/mkl
     tests:
@@ -120,13 +130,17 @@ outputs:
               - if not exist "%PREFIX%\\Library\\lib\\cmake\\momentum\\momentum-config.cmake" exit 1
               - call run_test_cpp.bat
           - animate_shapes --help
+          - apply_motion --help
           - c3d_viewer --help
+          - combine_characters --help
           - convert_model --help
+          - export_rig --help
           - fbx_viewer --help
           - glb_viewer --help
           - hello_world
           - process_markers_app --help
           - refine_motion --help
+          - split_characters --help
           - urdf_viewer --help
 
   # CPU only: compile pymomentum once per Python, with the torch extensions, into
@@ -168,7 +182,6 @@ outputs:
             - ms-gsl
             - nlohmann_json
             - numpy
-            - openfbx
             - if: linux
               then: openusd
             - pip
@@ -247,7 +260,6 @@ outputs:
         - ms-gsl
         - nlohmann_json
         - numpy
-        - openfbx
         - if: linux
           then: openusd
         - pip
@@ -403,7 +415,6 @@ outputs:
         - ms-gsl
         - nlohmann_json
         - numpy
-        - openfbx
         - if: linux
           then: openusd
         - pip
@@ -553,7 +564,9 @@ about:
   description: |
     A library for human kinematic motion and numerical optimization solvers to apply human motion
   license: MIT
-  license_file: LICENSE
+  license_file:
+    - LICENSE
+    - ufbx/LICENSE
   repository: https://github.com/facebookresearch/momentum
   documentation: https://facebookresearch.github.io/momentum/
 
