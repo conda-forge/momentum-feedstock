@@ -12,6 +12,14 @@ recipe:
 source:
   - url: https://github.com/facebookresearch/momentum/archive/v${{ version }}.tar.gz
     sha256: 9b761141583a58682b60f823e449fd086474b64c512a6d6aff9b62c654d49d19
+    patches:
+      # The installed tools link convert_model_helpers, a NO_INSTALL library:
+      # build it static. To be sent upstream; remove once a release has it.
+      - 0001-build-convert_model_helpers-static.patch
+      # momentum-cpp needs only the Python interpreter, not libpython (python
+      # 3.15 on conda-forge no longer depends on libpython, so macOS failed).
+      # To be sent upstream; remove once a release has it.
+      - 0002-find-python-development-only-when-needed.patch
   # ufbx is not on conda-forge yet: build it from this source (passed as
   # FETCHCONTENT_SOURCE_DIR_UFBX) instead of a build-time download. Switch to
   # the libufbx package (host dependency) and drop this source once
@@ -120,13 +128,17 @@ outputs:
               - if not exist "%PREFIX%\\Library\\lib\\cmake\\momentum\\momentum-config.cmake" exit 1
               - call run_test_cpp.bat
           - animate_shapes --help
+          - apply_motion --help
           - c3d_viewer --help
+          - combine_characters --help
           - convert_model --help
+          - export_rig --help
           - fbx_viewer --help
           - glb_viewer --help
           - hello_world
           - process_markers_app --help
           - refine_motion --help
+          - split_characters --help
           - urdf_viewer --help
 
   # CPU only: compile pymomentum once per Python, with the torch extensions, into
