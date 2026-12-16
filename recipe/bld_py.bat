@@ -41,7 +41,7 @@ if %IS_CUDA_BUILD%==0 (
         -DMOMENTUM_USE_SYSTEM_MDSPAN=ON ^
         -DMOMENTUM_USE_SYSTEM_PYBIND11=ON ^
         -DMOMENTUM_USE_SYSTEM_RERUN_CPP_SDK=ON ^
-        -DFETCHCONTENT_SOURCE_DIR_UFBX=%SRC_DIR%\ufbx
+        -DFETCHCONTENT_SOURCE_DIR_UFBX=%SRC_DIR:\=/%/ufbx
     set "PKG_NAME=pymomentum-cpu"
     "%PYTHON%" "%RECIPE_DIR%\prepare_pyproject.py"
     if errorlevel 1 exit 1
