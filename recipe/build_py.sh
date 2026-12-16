@@ -39,21 +39,14 @@ if [[ "${target_platform}" == *aarch64 || "${target_platform}" == *ppc64le ]]; t
   CXXFLAGS="${CXXFLAGS} -Wno-narrowing"
 fi
 
-# Disable renderer for CUDA builds due to pybind11/nvcc template incompatibility
-if [[ -n "${cuda_compiler_version}" && "${cuda_compiler_version}" != "None" ]]; then
-  MOMENTUM_BUILD_RENDERER=OFF
-else
-  MOMENTUM_BUILD_RENDERER=ON
-fi
-
 export CMAKE_ARGS="$CMAKE_ARGS \
     -DMOMENTUM_BUILD_TORCH_EXTENSIONS=$MOMENTUM_BUILD_TORCH_EXTENSIONS \
-    -DMOMENTUM_BUILD_RENDERER=$MOMENTUM_BUILD_RENDERER \
     -DMOMENTUM_BUILD_TESTING=OFF \
     -DMOMENTUM_ENABLE_SIMD=OFF \
     -DMOMENTUM_USE_SYSTEM_MDSPAN=ON \
     -DMOMENTUM_USE_SYSTEM_PYBIND11=OFF \
-    -DMOMENTUM_USE_SYSTEM_RERUN_CPP_SDK=ON"
+    -DMOMENTUM_USE_SYSTEM_RERUN_CPP_SDK=ON \
+    -DFETCHCONTENT_SOURCE_DIR_UFBX=${SRC_DIR}/ufbx"
 
 # Disable IO_USD on macOS or when openusd is not available
 if [[ "${target_platform}" == osx-* ]]; then
