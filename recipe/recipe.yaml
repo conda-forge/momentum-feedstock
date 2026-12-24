@@ -2,7 +2,7 @@ schema_version: 1
 
 context:
   name: momentum
-  version: "0.1.116"
+  version: "0.1.117"
   build_number: 0
 
 recipe:
@@ -11,7 +11,7 @@ recipe:
 
 source:
   - url: https://github.com/facebookresearch/momentum/archive/v${{ version }}.tar.gz
-    sha256: 9b761141583a58682b60f823e449fd086474b64c512a6d6aff9b62c654d49d19
+    sha256: ab28100b538efefd4bb21fe0cb1b30a8ff54e8adbf1f49f31aff87334192abf0
     patches:
       # The installed tools link convert_model_helpers, a NO_INSTALL library:
       # build it static. Upstream: https://github.com/facebookresearch/momentum/pull/1879;
