@@ -2,7 +2,7 @@ schema_version: 1
 
 context:
   name: momentum
-  version: "0.1.116"
+  version: "0.1.117"
   build_number: 0
 
 recipe:
@@ -11,17 +11,7 @@ recipe:
 
 source:
   - url: https://github.com/facebookresearch/momentum/archive/v${{ version }}.tar.gz
-    sha256: 9b761141583a58682b60f823e449fd086474b64c512a6d6aff9b62c654d49d19
-    patches:
-      # The installed tools link convert_model_helpers, a NO_INSTALL library:
-      # build it static. Upstream: https://github.com/facebookresearch/momentum/pull/1879;
-      # remove once a release has it.
-      - 0001-build-convert_model_helpers-static.patch
-      # momentum-cpp needs only the Python interpreter, not libpython (python
-      # 3.15 on conda-forge no longer depends on libpython, so macOS failed).
-      # Upstream: https://github.com/facebookresearch/momentum/pull/1880; remove
-      # once a release has it.
-      - 0002-find-python-development-only-when-needed.patch
+    sha256: ab28100b538efefd4bb21fe0cb1b30a8ff54e8adbf1f49f31aff87334192abf0
   # ufbx is not on conda-forge yet: build it from this source (passed as
   # FETCHCONTENT_SOURCE_DIR_UFBX) instead of a build-time download. Switch to
   # the libufbx package (host dependency) and drop this source once

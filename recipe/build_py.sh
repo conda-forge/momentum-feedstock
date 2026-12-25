@@ -39,12 +39,15 @@ if [[ "${target_platform}" == *aarch64 || "${target_platform}" == *ppc64le ]]; t
   CXXFLAGS="${CXXFLAGS} -Wno-narrowing"
 fi
 
+# Use conda-forge's pybind11. With OFF, Momentum downloads pybind11 2.13.6, but its
+# helper libraries can still pick up the headers in $PREFIX/include. The two
+# versions then end up in one module, which crashed on import on osx-arm64.
 export CMAKE_ARGS="$CMAKE_ARGS \
     -DMOMENTUM_BUILD_TORCH_EXTENSIONS=$MOMENTUM_BUILD_TORCH_EXTENSIONS \
     -DMOMENTUM_BUILD_TESTING=OFF \
     -DMOMENTUM_ENABLE_SIMD=OFF \
     -DMOMENTUM_USE_SYSTEM_MDSPAN=ON \
-    -DMOMENTUM_USE_SYSTEM_PYBIND11=OFF \
+    -DMOMENTUM_USE_SYSTEM_PYBIND11=ON \
     -DMOMENTUM_USE_SYSTEM_RERUN_CPP_SDK=ON \
     -DFETCHCONTENT_SOURCE_DIR_UFBX=${SRC_DIR}/ufbx"
 
